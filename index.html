@@ -55,6 +55,7 @@
       </div>
       <p class="label">La tienda paga</p>
       <p class="big" id="t6">$0</p>
+      <p class="exact" id="e6">Cálculo exacto: $0</p>
       <dl>
         <div><dt>Seguro</dt><dd id="s6">$0</dd></div>
         <div><dt>IVA 19%</dt><dd id="i6">$0</dd></div>
@@ -70,6 +71,7 @@
       </div>
       <p class="label">La tienda paga</p>
       <p class="big" id="t12">$0</p>
+      <p class="exact" id="e12">Cálculo exacto: $0</p>
       <dl>
         <div><dt>Seguro</dt><dd id="s12">$0</dd></div>
         <div><dt>IVA 19%</dt><dd id="i12">$0</dd></div>
@@ -89,8 +91,17 @@
         <div><label for="r12in">1 año (%)</label><input id="r12in" inputmode="decimal" value="1,68"></div>
         <div><label for="iva">IVA (%)</label><input id="iva" inputmode="decimal" value="19"></div>
       </div>
+      <div class="rnd">
+        <label for="redondeo">Redondeo del valor que paga la tienda</label>
+        <select id="redondeo">
+          <option value="1000" selected>Al millar más cercano ($27.965 → $28.000)</option>
+          <option value="1000up">Al millar hacia arriba ($27.965 → $28.000)</option>
+          <option value="100">A la centena ($27.965 → $28.000)</option>
+          <option value="1">Al peso (sin redondeo)</option>
+        </select>
+      </div>
     </details>
-    <p class="fine">Tarifas sobre el valor del celular. El IVA se calcula sobre el valor de la Protección Total, no sobre el valor del celular. Los valores se redondean al peso. Herramienta de cálculo de referencia.</p>
+    <p class="fine">Tarifas sobre el valor del celular. El IVA se calcula sobre el valor de la Protección Total, no sobre el valor del celular. El valor que paga la tienda se redondea a números cerrados; el cálculo exacto aparece debajo de cada cifra. Herramienta de cálculo de referencia.</p>
   </div>
 </footer>
 

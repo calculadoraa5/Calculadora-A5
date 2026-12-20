@@ -65,3 +65,9 @@ summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:
 .fine{font-size:13px;color:var(--olive-200);margin:0}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.exact{margin:-6px 0 12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rnd{margin:0 0 16px}
+.rnd label{font-size:12px;color:var(--olive-200);margin-bottom:6px}
+.rnd select{width:100%;min-height:44px;border:2px solid #2b4378;background:#0d2c6b;color:#fff;border-radius:12px;padding:8px 10px;font:600 15px var(--font)}
+.rnd select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}

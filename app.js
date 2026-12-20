@@ -5,6 +5,13 @@
   var lbl = function (v) { return String(v).replace('.', ','); };
   var state = { 6: {}, 12: {} };
 
+  function roundTotal(x) {
+    var m = $('redondeo').value;
+    if (m === '1000up') return Math.ceil(x / 1000 - 1e-9) * 1000;
+    var step = parseInt(m, 10) || 1;
+    return step === 1 ? Math.round(x) : Math.round(x / step) * step;
+  }
+
   function calc() {
     var digits = $('valor').value.replace(/\D/g, '');
     var p = Number(digits) || 0;
@@ -13,9 +20,11 @@
       var k = pair[0], rate = pct($(pair[1]).value);
       var base = p * rate / 100;
       var tax = base * iva;
-      var total = Math.round(base + tax);
+      var exact = Math.round(base + tax);
+      var total = roundTotal(base + tax);
       state[k] = { p: p, total: total, rate: rate };
       $('t' + k).textContent = fmt(total);
+      $('e' + k).textContent = 'Cálculo exacto: ' + fmt(exact);
       $('s' + k).textContent = fmt(base);
       $('i' + k).textContent = fmt(tax);
       $('c' + k).textContent = fmt(p + total);

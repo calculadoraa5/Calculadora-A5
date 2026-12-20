@@ -6,10 +6,8 @@
   var state = { 6: {}, 12: {} };
 
   function roundTotal(x) {
-    var m = $('redondeo').value;
-    if (m === '1000up') return Math.ceil(x / 1000 - 1e-9) * 1000;
-    var step = parseInt(m, 10) || 1;
-    return step === 1 ? Math.round(x) : Math.round(x / step) * step;
+    // Siempre hacia arriba al millar siguiente (28.000 -> 28.000; 48.195 -> 49.000)
+    return Math.ceil(x / 1000 - 1e-9) * 1000;
   }
 
   function calc() {

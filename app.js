@@ -28,6 +28,10 @@
       $('s' + k).textContent = fmt(base);
       $('i' + k).textContent = fmt(tax);
       $('c' + k).textContent = fmt(grand);
+      $('x_s' + k).textContent = fmt(base);
+      $('x_i' + k).textContent = fmt(tax);
+      $('x_t' + k).textContent = fmt(base + tax);
+      $('x_c' + k).textContent = fmt(p + base + tax);
     });
   }
 

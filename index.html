@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora Protección Total</title>
+<meta name="description" content="Calcula cuánto paga la tienda por regalar la Protección Total a 6 meses o a 1 año, con IVA incluido.">
+<meta property="og:title" content="Calculadora Protección Total">
+<meta property="og:description" content="Escribe el valor del celular y mira al instante cuánto paga la tienda por regalar la Protección Total a 6 meses o a 1 año.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#082256">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="Calculadora Protección Total">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M14 3 L27 36 L19 36 Z" fill="#12306e"/>
+        <path d="M2 44 L16 28 L24 44 Z" fill="#a2c23e"/>
+        <path d="M27 18 L34 12 L34 30 Z" fill="#4dbfc0"/>
+      </svg>
+      <span>Protección<br>Total</span>
+    </a>
+    <span class="tag">Calculadora para tiendas</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1><span class="g">Regalar la protección</span><br>cuesta muy poco</h1>
+      <p class="lead">Escribe el valor del celular y mira al instante cuánto paga la tienda por regalarle la Protección Total al cliente.</p>
+
+      <div class="card input-card">
+        <label for="valor">Valor del celular</label>
+        <div class="field">
+          <span aria-hidden="true">$</span>
+          <input id="valor" inputmode="numeric" autocomplete="off" placeholder="2.349.000" aria-describedby="ayuda">
+        </div>
+        <p id="ayuda" class="hint">Solo números. Ejemplo: 4.050.000</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="results wrap" aria-live="polite">
+    <article class="res" id="r6">
+      <div class="res-h">
+        <h2>Vigencia 6 meses</h2>
+        <span class="pill">1% + IVA</span>
+      </div>
+      <p class="label">La tienda paga</p>
+      <p class="big" id="t6">$0</p>
+      <dl>
+        <div><dt>Seguro</dt><dd id="s6">$0</dd></div>
+        <div><dt>IVA 19%</dt><dd id="i6">$0</dd></div>
+        <div class="sum"><dt>Celular + seguro</dt><dd id="c6">$0</dd></div>
+      </dl>
+      <button class="copy" type="button" data-k="6">Copiar resumen</button>
+    </article>
+
+    <article class="res" id="r12">
+      <div class="res-h">
+        <h2>Vigencia 1 año</h2>
+        <span class="pill">1,68% + IVA</span>
+      </div>
+      <p class="label">La tienda paga</p>
+      <p class="big" id="t12">$0</p>
+      <dl>
+        <div><dt>Seguro</dt><dd id="s12">$0</dd></div>
+        <div><dt>IVA 19%</dt><dd id="i12">$0</dd></div>
+        <div class="sum"><dt>Celular + seguro</dt><dd id="c12">$0</dd></div>
+      </dl>
+      <button class="copy" type="button" data-k="12">Copiar resumen</button>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <details>
+      <summary>Tarifas</summary>
+      <div class="rates">
+        <div><label for="r6in">6 meses (%)</label><input id="r6in" inputmode="decimal" value="1"></div>
+        <div><label for="r12in">1 año (%)</label><input id="r12in" inputmode="decimal" value="1,68"></div>
+        <div><label for="iva">IVA (%)</label><input id="iva" inputmode="decimal" value="19"></div>
+      </div>
+    </details>
+    <p class="fine">Tarifas sobre el valor del celular. El IVA se calcula sobre el valor de la Protección Total, no sobre el valor del celular. Los valores se redondean al peso. Herramienta de cálculo de referencia.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

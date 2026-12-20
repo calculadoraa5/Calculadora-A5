@@ -5,9 +5,10 @@
   var lbl = function (v) { return String(v).replace('.', ','); };
   var state = { 6: {}, 12: {} };
 
+  // El precio total (celular + seguro) siempre sube al siguiente múltiplo de 5.000
+  // (3.592.000 -> 3.595.000; 3.601.000 -> 3.605.000).
   function roundTotal(x) {
-    // Siempre hacia arriba al millar siguiente (28.000 -> 28.000; 48.195 -> 49.000)
-    return Math.ceil(x / 1000 - 1e-9) * 1000;
+    return Math.ceil(x / 5000 - 1e-9) * 5000;
   }
 
   function calc() {
@@ -19,13 +20,14 @@
       var base = p * rate / 100;
       var tax = base * iva;
       var exact = Math.round(base + tax);
-      var total = roundTotal(base + tax);
-      state[k] = { p: p, total: total, rate: rate };
+      var grand = p ? roundTotal(p + base + tax) : 0;  // celular + seguro, cerrado
+      var total = grand - p;                            // lo que paga la tienda
+      state[k] = { p: p, total: total, rate: rate, grand: grand };
       $('t' + k).textContent = fmt(total);
-      $('e' + k).textContent = 'Cálculo exacto: ' + fmt(exact);
+      $('e' + k).textContent = 'Seguro exacto: ' + fmt(exact);
       $('s' + k).textContent = fmt(base);
       $('i' + k).textContent = fmt(tax);
-      $('c' + k).textContent = fmt(p + total);
+      $('c' + k).textContent = fmt(grand);
     });
   }
 
@@ -60,7 +62,7 @@
       var txt = 'Protección Total ' + vig + '\n' +
         'Celular: ' + fmt(s.p) + '\n' +
         'La tienda paga (IVA incluido): ' + fmt(s.total) + '\n' +
-        'Celular + seguro: ' + fmt(s.p + s.total);
+        'Celular + seguro: ' + fmt(s.grand);
       copyText(txt, btn);
     });
   });
